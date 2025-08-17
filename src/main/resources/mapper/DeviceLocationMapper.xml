@@ -1,0 +1,18 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hshi.webhook.mapper.DeviceLocationMapper">
+
+    <!-- (device_id_fk, device_time) UNIQUE라 중복 전송 시 무시 -->
+    <insert id="insertIgnore" parameterType="com.hshi.webhook.model.DeviceLocation">
+        INSERT INTO device_location (
+            device_id_fk, device_time, latitude, longitude, height, speed, angle, pdop,
+            fix_status, base_station, rms_x, rms_y, rms_z, ecef_x, ecef_y, ecef_z, hertz, raw
+        ) VALUES (
+                     #{deviceIdFk}, #{deviceTime}, #{latitude}, #{longitude}, #{height}, #{speed}, #{angle}, #{pdop},
+                     #{fixStatus}, #{baseStation}, #{rmsX}, #{rmsY}, #{rmsZ},
+                     #{ecefX}, #{ecefY}, #{ecefZ}, #{hertz}, #{raw}
+                 )
+        ON CONFLICT (device_id_fk, device_time) DO NOTHING
+    </insert>
+
+</mapper>
